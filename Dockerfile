@@ -3,6 +3,5 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci --omit=dev
 COPY app.js ./
-ENV PORT=3000
-EXPOSE 3000
-CMD ["node", "app.js"]
+ENV PORT=5000
+CMD ["node", "-e", "require('./app.js').listen()"]
